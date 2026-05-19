@@ -1,0 +1,271 @@
+<html>
+        <head><title>Downloaded HTML</title></head>
+        <body>
+            <pre style="white-space: pre-wrap; word-wrap: break-word;"><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculus in Malaysian Animal Husbandry</title>
+    <!-- Tailwind CSS for modern styling -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Chart.js for visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- KaTeX for beautiful math formulas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen">
+
+    <div class="max-w-5xl mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="bg-emerald-700 text-white p-6 rounded-2xl shadow-md mb-8">
+            <h1 class="text-3xl font-bold tracking-tight mb-2">Application of Derivatives in Poultry Growth Modeling</h1>
+            <p class="text-emerald-100 font-medium">Scenario: Cobb 500 Broiler Weight Gain under Heat-Mitigation in Malaysia</p>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+            
+            <!-- Left Side: Explanation & Math -->
+            <div class="lg:col-span-1 space-y-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <h2 class="text-xl font-bold text-slate-900 mb-3">The Bioscience Problem</h2>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        In Malaysia's hot and humid climate, broiler growth often deviates from standard temperate models due to heat stress. This application models a flock managed with evaporative cooling pads. 
+                    </p>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        By applying calculus to the growth curve, we determine the <strong>Absolute Growth Rate (AGR)</strong>. Identifying the exact day growth peaks helps optimize feed formulation changes and predict slaughter timelines.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <h2 class="text-xl font-bold text-slate-900 mb-4">Mathematical Formulas</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <span class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Growth Function, f(x)</span>
+                            <div id="formula-fx" class="bg-slate-50 p-3 rounded-lg overflow-x-auto text-sm"></div>
+                        </div>
+                        <div>
+                            <span class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Derivative (Growth Rate), f'(x)</span>
+                            <div id="formula-dfx" class="bg-slate-50 p-3 rounded-lg overflow-x-auto text-sm"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-emerald-50 border border-emerald-200 p-5 rounded-2xl">
+                    <h3 class="font-bold text-emerald-900 text-sm mb-1">💡 Interactive Tool Tip</h3>
+                    <p class="text-emerald-800 text-xs leading-relaxed">
+                        Click anywhere on the chart grid to drop a calculus analysis pin. The system will calculate the exact instantaneous growth rate for that day!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Side: Chart and Dynamic Output -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Interactive Dashboard Node -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <div class="flex flex-wrap justify-between items-center mb-4 gap-2">
+                        <h2 class="text-xl font-bold text-slate-900">Visualizing f(x) and f'(x)</h2>
+                        <span class="text-xs text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full font-medium">Data Baseline: Cobb700/500 Growth Performance Guidelines</span>
+                    </div>
+                    
+                    <div class="relative h-[380px] w-full">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Dynamic Output Terminal -->
+                <div id="outputCard" class="bg-slate-900 text-slate-100 p-6 rounded-2xl shadow-lg transition-all duration-300 transform scale-100 border-l-4 border-amber-500">
+                    <div id="outputPlaceholder">
+                        <p class="text-slate-400 text-center py-4 font-medium">Click on the chart to inspect derivative values and field insights.</p>
+                    </div>
+                    <div id="outputContent" class="hidden space-y-3">
+                        <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+                            <h3 class="text-amber-400 font-bold uppercase tracking-wider text-sm">Calculus Inspection Node</h3>
+                            <span id="outDay" class="bg-slate-800 text-white font-bold px-3 py-1 rounded-lg text-sm"></span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 my-2">
+                            <div>
+                                <span class="text-xs text-slate-400 block">Biomass f(x)</span>
+                                <span id="outWeight" class="text-xl font-bold text-white"></span>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block">Instantaneous Growth Rate f'(x)</span>
+                                <span id="outRate" class="text-xl font-bold text-emerald-400"></span>
+                            </div>
+                        </div>
+                        <p id="outExplain" class="text-sm text-slate-300 italic leading-relaxed pt-2 border-t border-slate-800"></p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Footer / References -->
+        <footer class="text-center text-xs text-slate-400 pt-4 border-t border-slate-200">
+            <p>Developed for SFH: Animal Husbandry Curriculum Framework. Baseline Growth Curve Model calibrated to standard Malaysian closed-house environmental settings.</p>
+        </footer>
+    </div>
+
+    <script>
+        // --- 1. Biological Parameters & Math Models (Logistic Growth Curve) ---
+        // f(x) = L / (1 + e^(-k*(x - x0)))
+        // Model metrics realistic for modern Malaysian Cobb 500 management setups.
+        const L = 3200;    // Asymptotic maximum mature weight in grams
+        const k = 0.145;   // Growth rate coefficient 
+        const x0 = 26.5;   // Inflection point (Day of maximum daily gain, typical for broilers)
+
+        // The Cumulative Weight Function f(x)
+        function f(x) {
+            return L / (1 + Math.exp(-k * (x - x0)));
+        }
+
+        // The Analytical Derivative Function f'(x) - using chain/quotient rule
+        function df(x) {
+            const expTerm = Math.exp(-k * (x - x0));
+            return (L * k * expTerm) / Math.pow(1 + expTerm, 2);
+        }
+
+        // --- 2. Generate Dataset for Chart (Day 0 to Day 42) ---
+        const labels = [];
+        const weightData = [];
+        const rateData = [];
+
+        for (let day = 0; day <= 42; day++) {
+            labels.push(`Day ${day}`);
+            weightData.push(f(day).toFixed(1));
+            rateData.push(df(day).toFixed(1));
+        }
+
+        // --- 3. Initialize Rendered Formulas (KaTeX) ---
+        window.addEventListener('DOMContentLoaded', () => {
+            katex.render("f(x) = \\frac{3200}{1 + e^{-0.145(x - 26.5)}}", document.getElementById('formula-fx'), { displayMode: true });
+            katex.render("f'(x) = \\frac{464 \\cdot e^{-0.145(x - 26.5)}}{(1 + e^{-0.145(x - 26.5)})^2}", document.getElementById('formula-dfx'), { displayMode: true });
+        });
+
+        // --- 4. Chart.js Setup with Custom Interactive Click Canvas Elements ---
+        const ctx = document.getElementById('growthChart').getContext('2d');
+        const growthChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Cumulative Weight f(x) (grams)',
+                        data: weightData,
+                        borderColor: '#0f766e',
+                        backgroundColor: 'rgba(15, 118, 110, 0.05)',
+                        yAxisID: 'yCumulative',
+                        tension: 0.3,
+                        borderWidth: 3,
+                        pointRadius: 1,
+                        pointHoverRadius: 6
+                    },
+                    {
+                        label: 'Growth Rate f\'(x) (g/day)',
+                        data: rateData,
+                        borderColor: '#f59e0b',
+                        backgroundColor: 'transparent',
+                        borderDash: [5, 5],
+                        yAxisID: 'yRate',
+                        tension: 0.3,
+                        borderWidth: 2.5,
+                        pointRadius: 1,
+                        pointHoverRadius: 6
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: { font: { weight: '600', size: 12 } }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            footer: () => 'Click point to evaluate calculus parameters'
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: { display: false },
+                        title: { display: true, text: 'Age of Broiler (Days)', font: { weight: 'bold' } }
+                    },
+                    yCumulative: {
+                        type: 'linear',
+                        position: 'left',
+                        title: { display: true, text: 'Total Biomass Weight (g)', font: { weight: 'bold' } },
+                        min: 0,
+                        max: 3500
+                    },
+                    yRate: {
+                        type: 'linear',
+                        position: 'right',
+                        title: { display: true, text: 'Instantaneous Gain Rate (g/day)', font: { weight: 'bold' } },
+                        min: 0,
+                        max: 130,
+                        grid: { drawOnChartArea: false } // Avoid grid lines overlapping
+                    }
+                },
+                // Handle Click Event on Elements
+                onClick: (e) => {
+                    const points = growthChart.getElementsAtEventForMode(e, 'index', { intersect: false }, true);
+                    if (points.length > 0) {
+                        const index = points[0].index;
+                        evaluateCalculusNode(index);
+                    }
+                }
+            }
+        });
+
+        // --- 5. Interactive Calculus Logic & Dynamic Translation Text ---
+        function evaluateCalculusNode(day) {
+            const currentWeight = f(day);
+            const currentRate = df(day);
+            
+            // Generate customized biological interpretations based on the value of the derivative
+            let laymanExplanation = "";
+            if (day < 14) {
+                laymanExplanation = `At Day ${day}, the derivative is small (${currentRate.toFixed(1)} g/day). The chick is establishing its skeletal structure and internal organs. Acceleration of tissue mass is just preparing to kick off.`;
+            } else if (day >= 14 && day < 26) {
+                laymanExplanation = `The growth derivative is rising fast! By Day ${day}, muscle mass accumulation is accelerating. The positive second derivative means your feed-conversion efficacy is highly optimal right now.`;
+            } else if (day === 26 || day === 27) {
+                laymanExplanation = `CRITICAL INFLECTION POINT reached! At Day ${day}, the derivative peaks at ${currentRate.toFixed(1)} g/day. This represents the absolute maximum metabolic efficiency of your flock. From tomorrow, the rate of weight gain per day will begin to decrease.`;
+            } else if (day > 27 && day <= 35) {
+                laymanExplanation = `The derivative value is falling (${currentRate.toFixed(1)} g/day), though cumulative weight is still increasing. The birds are maturing, and it requires more energy/feed to maintain body functions, dropping net daily gain efficiency.`;
+            } else {
+                laymanExplanation = `Market maturity phase. The growth derivative drops below 40 g/day. Keeping birds past this window drastically lowers profitability margin due to high feed consumption versus minimal dynamic daily weight returns.`;
+            }
+
+            // Update UI Interface elements
+            document.getElementById('outputPlaceholder').classList.add('hidden');
+            const content = document.getElementById('outputContent');
+            content.classList.remove('hidden');
+            
+            document.getElementById('outDay').innerText = `Day Analysis: ${day}`;
+            document.getElementById('outWeight').innerText = `${Math.round(currentWeight)} grams`;
+            document.getElementById('outRate').innerText = `+${currentRate.toFixed(2)} g / day`;
+            document.getElementById('outExplain').innerHTML = `<strong>Field Translation:</strong> ${laymanExplanation}`;
+
+            // Pulse effect animation on node updates
+            const card = document.getElementById('outputCard');
+            card.classList.remove('scale-100');
+            card.classList.add('scale-[1.02]');
+            setTimeout(() => {
+                card.classList.remove('scale-[1.02]');
+                card.classList.add('scale-100');
+            }, 150);
+        }
+    </script>
+</body>
+</html></pre>
+        </body>
+    </html>
